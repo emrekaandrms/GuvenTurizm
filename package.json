@@ -1,15 +1,13 @@
 {
   "homepage": "https://emrekaandrms.github.io/GuvenTurizm/",
-  "name": "emrekaandrms",
+  "name": "guventurizm",
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "16.20.2"
-},
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "next dev",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d .next",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -20,11 +18,7 @@
     "@types/react": "^18.2.42",
     "@types/react-dom": "^18.2.17",
     "aos": "^3.0.0-beta.6",
-    "git": "^0.1.5",
-    "latest": "^0.2.0",
-    "n": "^9.2.0",
     "next": "^14.1.0",
-    "prune": "^0.0.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "sharp": "^0.33.2",
@@ -34,9 +28,7 @@
     "@tailwindcss/forms": "^0.5.7",
     "@types/aos": "^3.0.7",
     "autoprefixer": "^10.4.16",
-    "gh-pages": "^6.1.1",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.3.6"
   }
 }
-  
