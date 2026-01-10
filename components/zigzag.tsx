@@ -7,266 +7,273 @@ import FeatImage04 from '@/public/images/guven3.png'
 import FeatImage05 from '@/public/images/guven4.jpg'
 import FeatImage06 from '@/public/images/20221003_160753.jpg'
 
-
+const CheckIcon = () => (
+  <div className="check-icon">
+    <svg className="w-3.5 h-3.5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+    </svg>
+  </div>
+)
 
 export default function Zigzag() {
   return (
-    <section>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="py-12 md:py-20 border-t border-gray-800">
+    <section className="relative py-24 md:py-32" id="hizmetler">
+      {/* Background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-navy-600/5 rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-teal-600/5 rounded-full blur-[100px]" />
+      </div>
 
-          {/* Section header */}
-          <div className="max-w-3xl mx-auto text-center pb-12 md:pb-16" id="hizmetler">
-            <div className="inline-flex text-sm font-semibold py-1 px-3 m-2 text-green-600 bg-green-200 rounded-full mb-4">Hedefe Ulaşın</div>
-            <h1 className="h2 mb-4">Hizmet Kalitemizle Fark Yaratıyoruz </h1>
-            <p className="text-xl text-gray-550">Modern araç filomuz, tecrübeli sürücülerimiz ve titiz güvenlik politikamızla öğrenci ve şirket taşımacılığında sektörün öncülerinden biriyiz. Güvenli ve konforlu bir ortamda, esnek ve uygun fiyatlı çözümler sunarak, eğitim ve iş hayatına katkınızda bulunuyoruz. Detaylı bilgi için kaydırmaya devam ediniz.</p>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="section-header" data-aos="fade-up">
+          <span className="section-badge">
+            <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Hedefe Ulaşın
+          </span>
+          <h2 className="section-title">
+            Hizmet Kalitemizle <br className="hidden md:block" />
+            <span className="gradient-text">Fark Yaratıyoruz</span>
+          </h2>
+          <p className="section-description">
+            Modern araç filomuz, tecrübeli sürücülerimiz ve titiz güvenlik politikamızla öğrenci ve şirket taşımacılığında sektörün öncülerinden biriyiz. Güvenli ve konforlu bir ortamda, esnek ve uygun fiyatlı çözümler sunarak, eğitim ve iş hayatına katkınızda bulunuyoruz.
+          </p>
+        </div>
+
+        {/* Services */}
+        <div className="space-y-24 md:space-y-32">
+          
+          {/* 1. Öğrenci Taşımacılığı */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-aos="fade-up">
+            <div className="order-2 lg:order-1">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-navy-600/20 text-navy-400 border border-navy-600/30 mb-4">
+                Güvenle Taşıyoruz
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">Öğrenci Taşımacılığı</h3>
+              <p className="text-slate-400 leading-relaxed mb-8">
+                Öğrenci taşımacılığında profesyonelleşen firmamızın amacı, en değerli varlığımız olan çocuklarımızın, değeri maddiyat ile ölçülmeyen ve telafisi mümkün olmayan hatalardan korumak, servis esnasında can güvenliğini sağlamak, okul ve ev arasındaki seyahatlerinde sağlıklı ulaşımlarını sağlamaktır. Güven Turizm olarak firmamız, öğrenci taşımacılığında gerekli olan bütün güvenlik ve kalite standartlarını uygulamaktadır.
+              </p>
+              <ul className="check-list space-y-4">
+                <li>
+                  <CheckIcon />
+                  <span>Güvenlik</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Süreklilik</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Kalite</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Koordinasyon</span>
+                </li>
+              </ul>
+            </div>
+            <div className="order-1 lg:order-2">
+              <div className="image-overlay rounded-3xl overflow-hidden">
+                <Image
+                  src={FeatImage01}
+                  alt="Öğrenci Taşımacılığı"
+                  className="w-full h-auto object-cover"
+                  placeholder="blur"
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Items */}
-          <div className="grid gap-20">
-
-            {/* 1st item */}
-            <div className="md:grid md:grid-cols-12 md:gap-6 items-center">
-              {/* Image */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-5 lg:col-span-6 mb-8 md:mb-0 md:order-1" data-aos="fade-up">
-                <Image className="max-w-full mx-auto md:max-w-none h-auto" src={FeatImage01} width={540} height={405} alt="Features 01" />
+          {/* 2. Personel Taşımacılığı */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-aos="fade-up">
+            <div className="order-2">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-navy-600/20 text-navy-400 border border-navy-600/30 mb-4">
+                Güvenle Taşıyoruz
               </div>
-              {/* Content */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6" data-aos="fade-right">
-                <div className="md:pr-4 lg:pr-12 xl:pr-16">
-                  <div className="font-architects-daughter text-xl text-purple-600 mb-2">Güvenle Taşıyoruz</div>
-                  <h3 className="h3 mb-3">Öğrenci Taşımacılığı</h3>
-                  <p className="text-xl text-gray-550 mb-4">Öğrenci taşımacılığında profesyonelleşen firmamızın amacı, en değerli varlığımız olan çocuklarımızın, değeri maddiyat ile ölçülmeyen ve telafisi mümkün olmayan hatalardan korumak, servis esnasında can güvenliğini sağlamak, okul ve ev arasındaki seyahatlerinde sağlıklı ulaşımlarını sağlamaktır. Güven Turizm olarak firmamız, öğrenci taşımacılığında gerekli olan bütün güvenlik ve kalite standartlarını uygulamaktadır. Hizmet verdiğimiz tüm eğitim kurumlarında bulunan ofislerimizde görev alan kadromuzla birlikte öğrenci taşımacılık sistemimizi şu kriterler altında gözlemliyor ve denetliyoruz:</p>
-                  
-                  <ul className="text-lg text-gray-550 -mb-2">
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span> Güvenlik</span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Süreklilik </span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Kalite </span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Koordinasyon </span>
-                    </li>
-                  </ul>
-                </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">Personel Taşımacılığı</h3>
+              <ul className="check-list space-y-4">
+                <li>
+                  <CheckIcon />
+                  <span>Müşterilerimizin iş verimliliğini arttırmak için yolda geçen zamanlarını minimuma indirgereyerek önce zaman diyoruz.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Çalışanların iş yerlerine mutlu ve huzurlu bir şekilde ulaşmalarını sağlamaya özen göstererek hayat kalitelerine ve iş yerlerindeki verimliliklerine katkı sağlamaya çalışıyoruz.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>0-5 yaş arası konforlu araçlarla personellerinizin ulaşımına katma değer katıyoruz.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="order-1">
+              <div className="image-overlay rounded-3xl overflow-hidden">
+                <Image
+                  src={FeatImage02}
+                  alt="Personel Taşımacılığı"
+                  className="w-full h-auto object-cover"
+                  placeholder="blur"
+                />
               </div>
             </div>
+          </div>
 
-            {/* 2nd item */}
-            <div className="md:grid md:grid-cols-12 md:gap-6 items-center">
-              {/* Image */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-5 lg:col-span-6 mb-8 md:mb-0 rtl" data-aos="fade-up">
-                <Image className="max-w-full mx-auto md:max-w-none h-auto" src={FeatImage02} width={540} height={405} alt="Features 02" />
+          {/* 3. Özel Tur Organizasyonları */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-aos="fade-up">
+            <div className="order-2 lg:order-1">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-navy-600/20 text-navy-400 border border-navy-600/30 mb-4">
+                Güvenle Taşıyoruz
               </div>
-              {/* Content */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6" data-aos="fade-left">
-                <div className="md:pl-4 lg:pl-12 xl:pl-16">
-                  <div className="font-architects-daughter text-xl text-purple-600 mb-2">Güvenle Taşıyoruz</div>
-                  <h3 className="h3 mb-3">Personel Taşımacılığı</h3>
-                  <p className="text-xl text-gray-550 mb-4"></p>
-                  <ul className="text-lg text-gray-550 -mb-2">
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Müşterilerimizin iş verimliliğini arttırmak için yolda geçen zamanlarını minimuma indirgereyerek önce zaman diyoruz.</span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Çalışanların iş yerlerine mutlu ve huzurlu bir şekilde ulaşmalarını sağlamaya özen göstererek hayat kalitelerine ve iş yerlerindeki verimliliklerine katkı sağlamaya çalışıyoruz.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>0-5 yaş arası konforlu araçlarla personellerinizin ulaşımına katma değer katıyoruz.</span>
-                    </li>
-                  </ul>
-                </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">Özel Tur Organizasyonları</h3>
+              <p className="text-slate-400 leading-relaxed mb-8">
+                Firmamız Öğrenci ve Personel taşımacılığının yanı sıra aynı hizmet kalitesiyle uzun yolculuklarınızda tüm ihtiyaçlarınıza hitap edebilecek konfora ve güvenlik özelliklerine sahip araçlarımızla özel organizasyonlarınıza taşımacılık hizmeti vermektedir.
+              </p>
+              <ul className="check-list space-y-4">
+                <li>
+                  <CheckIcon />
+                  <span>Uzun yolculuklarınıza uygun konforlu araçlar</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Sertifikalı ve eğitimli çalışanlarla güvenlik konusunda tecrübe</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Lokasyon fark etmeksizin sınırsız hizmet</span>
+                </li>
+              </ul>
+            </div>
+            <div className="order-1 lg:order-2">
+              <div className="image-overlay rounded-3xl overflow-hidden">
+                <Image
+                  src={FeatImage03}
+                  alt="Özel Tur Organizasyonları"
+                  className="w-full h-auto object-cover"
+                  placeholder="blur"
+                />
               </div>
             </div>
+          </div>
 
-            {/* 3rd item */}
-            <div className="md:grid md:grid-cols-12 md:gap-6 items-center">
-              {/* Image */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-5 lg:col-span-6 mb-8 md:mb-0 md:order-1" data-aos="fade-up">
-                <Image className="max-w-full mx-auto md:max-w-none h-auto" src={FeatImage03} width={540} height={405} alt="Features 03" />
+          {/* 4. Araçlarımız */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center" id="aracpersonel" data-aos="fade-up">
+            <div className="order-2">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-navy-600/20 text-navy-400 border border-navy-600/30 mb-4">
+                Güvenle Taşıyoruz
               </div>
-              {/* Content */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6" data-aos="fade-right">
-                <div className="md:pr-4 lg:pr-12 xl:pr-16">
-                  <div className="font-architects-daughter text-xl text-purple-600 mb-2">Güvenle Taşıyoruz</div>
-                  <h3 className="h3 mb-3">Özel Tur Organizasyonları</h3>
-                  <p className="text-xl text-gray-550 mb-4">Firmamız Öğrenci ve Personel taşımacılığının yanı sıra aynı hizmet kalitesiyle uzun yolculuklarınızda tüm ihtiyaçlarınıza hitap edebilecek konfora ve güvenlik özelliklerine sahip araçlarımızla özel organizasyonlarınıza taşımacılık hizmeti vermektedir.</p>
-                  <ul className="text-lg text-gray-550 -mb-2">
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Uzun yolculuklarınıza uygun konforlu araçlar</span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Sertifikalı ve eğitimli çalışanlarla güvenlik konusunda tecrübe</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Lokasyon fark etmeksizin sınırsız hizmet</span>
-                    </li>
-                  </ul>
-                </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">Araçlarımız</h3>
+              <ul className="check-list space-y-4">
+                <li>
+                  <CheckIcon />
+                  <span>Araçlarımız, 0-5 yaş aralığında, turizm paketli, üç noktadan emniyet kemerli, deprem çantalı ve avandalıkları tam araçlardır.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Araçlarımız, kendi tamirhane parkurumuzda profesyonel ustaların kontrolünde bakımları yapılmaktadır.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Araçlarımız, GPRS araç takip sistemleri ile takip edilmekte olup, anlık hız ve konumlarının takipi sağlanmaktadır.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Araç parkımızda D2 belgeli (şehirlerarası yolculuk yapmak için gerekli belge), şehir içi sosyal etkinlik ve havaalanı transfer hizmetleri için Turizm Belgeli araçlar mevcuttur.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="order-1">
+              <div className="image-overlay rounded-3xl overflow-hidden">
+                <Image
+                  src={FeatImage04}
+                  alt="Araçlarımız"
+                  className="w-full h-auto object-cover"
+                  placeholder="blur"
+                />
               </div>
             </div>
-                  {/* 4st item */}
-                  <div className="md:grid md:grid-cols-12 md:gap-6 items-center">
-              {/* Image */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-5 lg:col-span-6 mb-8 md:mb-0 rtl" data-aos="fade-up">
-                <Image className="max-w-full mx-auto md:max-w-none h-auto" src={FeatImage04} width={540} height={405} alt="Features 01" />
+          </div>
+
+          {/* 5. Şoförlerimiz */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-aos="fade-up">
+            <div className="order-2 lg:order-1">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-navy-600/20 text-navy-400 border border-navy-600/30 mb-4">
+                Güvenle Taşıyoruz
               </div>
-              {/* Content */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6" data-aos="fade-right">
-                <div className="md:pr-4 lg:pr-12 xl:pr-16">
-                  <div className="font-architects-daughter text-xl text-purple-600 mb-2">Güvenle Taşıyoruz</div>
-                  <h3 className="h3 mb-3">Araçlarımız</h3>
-                  
-                  <ul className="text-lg text-gray-550 -mb-2">
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Araçlarımız, 0-5 yaş aralığında, turizm paketli, üç noktadan emniyet kemerli, deprem çantalı ve avandalıkları tam araçlardır.</span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Araçlarımız, kendi tamirhane parkurumuzda profesyonel ustaların kontrolünde bakımları yapılmaktadır. </span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Araçlarımız, GPRS araç takip sistemleri ile takip edilmekte olup, anlık hız ve konumlarının takipi sağlanmaktadır.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Araç parkımızda D2 belgeli (şehirlerarası yolculuk yapmak için gerekli belge), şehir içi sosyal etkinlik ve havaalanı transfer hizmetleri için Turizm Belgeli araçlar mevcuttur.</span>
-                    </li>
-                  </ul>
-                </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">Şoförlerimiz</h3>
+              <ul className="check-list space-y-4">
+                <li>
+                  <CheckIcon />
+                  <span>Sürücü kadromuz, en az 5 yıl deneyimli, E ehliyet belgeli, sorumluluk sahibi, her ay değil hergün eğitim alan seçkin kişilerden oluşur.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Sürücü seçimi, okul öncesi belirlediğimiz sınavlar ve eğitimlerden geçerek seçilir.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Sürücülerimiz, etkili iletişim, defansif sürüş teknikleri, psikoteknik, ilk yardım eğitimlerinden geçerler.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Sürücülerimiz, tek tip kıyafetli, hergün sakal traşı olmuş kişilerdir.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Sürücülerimiz, profesyonel ve kendilerine bunu meslek edinmiş, her altı ayda bir sabıka kayıtları kontrol edilen kişilerdir.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="order-1 lg:order-2">
+              <div className="image-overlay rounded-3xl overflow-hidden">
+                <Image
+                  src={FeatImage05}
+                  alt="Şoförlerimiz"
+                  className="w-full h-auto object-cover"
+                  placeholder="blur"
+                />
               </div>
             </div>
+          </div>
 
-            {/* 5nd item */}
-            <div className="md:grid md:grid-cols-12 md:gap-6 items-center">
-              {/* Image */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-5 lg:col-span-6 mb-8 md:mb-0 md:order-1" data-aos="fade-up">
-                <Image className="max-w-full mx-auto md:max-w-none h-auto" src={FeatImage05} width={540} height={405} alt="Features 02" />
+          {/* 6. Rehberlerimiz */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-aos="fade-up">
+            <div className="order-2">
+              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-navy-600/20 text-navy-400 border border-navy-600/30 mb-4">
+                Güvenle Taşıyoruz
               </div>
-              {/* Content */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6" data-aos="fade-left">
-                <div className="md:pl-4 lg:pl-12 xl:pl-16">
-                  <div className="font-architects-daughter text-xl text-purple-600 mb-2">Güvenle Taşıyoruz</div>
-                  <h3 className="h3 mb-3">Şoförlerimiz</h3>
-                  <ul className="text-lg text-gray-550 -mb-2">
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Sürücü kadromuz, en az 5 yıl deneyimli, E ehliyet belgeli, sorumluluk sahibi, her ay değil hergün eğitim alan seçkin kişilerden oluşur.</span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Sürücü seçimi, okul öncesi belirlediğimiz sınavlar ve eğitimlerden geçerek seçilir.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Sürücülerimiz, etkili iletişim, defansif sürüş teknikleri, psikoteknik, ilk yardım eğitimlerinden geçerler.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Sürücülerimiz, tek tip kıyafetli, hergün sakal traşı olmuş kişilerdir.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Sürücülerimiz, profesyonel ve kendilerine bunu meslek edinmiş, her altı ayda bir sabıka kayıtları kontrol edilen kişilerdir.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">Rehberlerimiz</h3>
+              <p className="text-slate-400 leading-relaxed mb-8">
+                Firmamız Öğrenci ve Personel taşımacılığının yanı sıra aynı hizmet kalitesiyle uzun yolculuklarınızda tüm ihtiyaçlarınıza hitap edebilecek konfora ve güvenlik özelliklerine sahip araçlarımızla özel organizasyonlarınıza taşımacılık hizmeti vermektedir.
+              </p>
+              <ul className="check-list space-y-4">
+                <li>
+                  <CheckIcon />
+                  <span>Rehber seçimi, okul öncesi belirlediğimiz sınavlar ve eğitimlerden geçerek seçilir.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Rehberlerimiz, sağlık raporları tam (bulaşıcı hastalık vb.) ve her altı ayda bir sabıka kayıtları kontrol edilen kişilerdir.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Rehberlerimiz, tek tip kıyafetli ve çağdaş giyimli kişilerdir.</span>
+                </li>
+                <li>
+                  <CheckIcon />
+                  <span>Rehberlerimiz, etkili iletişim ve ilk yardım eğitimlerinden geçerler.</span>
+                </li>
+              </ul>
             </div>
-
-            {/* 6rd item */}
-            <div className="md:grid md:grid-cols-12 md:gap-6 items-center">
-              {/* Image */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-5 lg:col-span-6 mb-8 md:mb-0 rtl" data-aos="fade-up">
-                <Image className="max-w-full mx-auto md:max-w-none h-auto" src={FeatImage06} width={540} height={405} alt="Features 03" />
-              </div>
-              {/* Content */}
-              <div className="max-w-xl md:max-w-none md:w-full mx-auto md:col-span-7 lg:col-span-6" data-aos="fade-right">
-                <div className="md:pr-4 lg:pr-12 xl:pr-16">
-                  <div className="font-architects-daughter text-xl text-purple-600 mb-2">Güvenle Taşıyoruz</div>
-                  <h3 className="h3 mb-3">Rehberlerimiz</h3>
-                  <p className="text-xl text-gray-550 mb-4">Firmamız Öğrenci ve Personel taşımacılığının yanı sıra aynı hizmet kalitesiyle uzun yolculuklarınızda tüm ihtiyaçlarınıza hitap edebilecek konfora ve güvenlik özelliklerine sahip araçlarımızla özel organizasyonlarınıza taşımacılık hizmeti vermektedir.</p>
-                  <ul className="text-lg text-gray-550 -mb-2">
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Rehber seçimi, okul öncesi belirlediğimiz sınavlar ve eğitimlerden geçerek seçilir.</span>
-                    </li>
-                    <li className="flex items-center mb-2">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Rehberlerimiz, sağlık raporları tam (bulaşıcı hastalık vb.) ve her altı ayda bir sabıka kayıtları kontrol edilen kişilerdir.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Rehberlerimiz, tek tip kıyafetli ve çağdaş giyimli kişilerdir.</span>
-                    </li>
-                    <li className="flex items-center">
-                      <svg className="w-3 h-3 fill-current text-green-500 mr-2 shrink-0" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.28 2.28L3.989 8.575 1.695 6.28A1 1 0 00.28 7.695l3 3a1 1 0 001.414 0l7-7A1 1 0 0010.28 2.28z" />
-                      </svg>
-                      <span>Rehberlerimiz, etkili iletişim ve ilk yardım eğitimlerinden geçerler.</span>
-                    </li>
-                  </ul>
-                </div>
+            <div className="order-1">
+              <div className="image-overlay rounded-3xl overflow-hidden">
+                <Image
+                  src={FeatImage06}
+                  alt="Rehberlerimiz"
+                  className="w-full h-auto object-cover"
+                  placeholder="blur"
+                />
               </div>
             </div>
           </div>

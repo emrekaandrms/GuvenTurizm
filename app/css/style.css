@@ -9,18 +9,318 @@
 
 @import 'tailwindcss/utilities';
 
-/* Additional Tailwind directives: https://tailwindcss.com/docs/functions-and-directives/#responsive */
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1E6BB8 0%, #074495 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4E90D5 0%, #1E6BB8 100%);
+}
+
+/* Selection Color */
+::selection {
+  background-color: rgba(30, 107, 184, 0.3);
+  color: #fff;
+}
+
+/* Base Typography */
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-200 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight text-white;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+
+  p {
+    @apply text-slate-400 leading-relaxed;
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Glass Card Effect */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+    box-shadow: 
+      0 4px 24px -1px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-white/10 border-white/20;
+    box-shadow: 
+      0 20px 40px -15px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Premium Button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white rounded-xl overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, #1E6BB8 0%, #074495 100%);
+    box-shadow: 0 4px 15px rgba(30, 107, 184, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(30, 107, 184, 0.5);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/20 rounded-xl hover:bg-white/10 hover:border-white/40 transition-all duration-300;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #4E90D5 0%, #1E6BB8 50%, #00ACC1 100%);
+  }
+
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #F4D03F 0%, #D4AC0D 100%);
+  }
+
+  /* Section Header */
+  .section-header {
+    @apply text-center mb-16 md:mb-20;
+  }
+
+  .section-badge {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold mb-6;
+    background: linear-gradient(135deg, rgba(30, 107, 184, 0.2) 0%, rgba(0, 172, 193, 0.2) 100%);
+    border: 1px solid rgba(30, 107, 184, 0.3);
+    color: #4E90D5;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6;
+  }
+
+  .section-description {
+    @apply text-lg md:text-xl text-slate-400 max-w-3xl mx-auto;
+  }
+
+  /* Feature Card */
+  .feature-card {
+    @apply glass-card-hover p-8 text-center;
+  }
+
+  .feature-icon {
+    @apply w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-2xl;
+    background: linear-gradient(135deg, rgba(30, 107, 184, 0.2) 0%, rgba(0, 172, 193, 0.1) 100%);
+    border: 1px solid rgba(30, 107, 184, 0.3);
+  }
+
+  .feature-icon svg {
+    @apply w-8 h-8 text-navy-400;
+  }
+
+  /* Divider */
+  .divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(30, 107, 184, 0.5), transparent);
+  }
+
+  /* Glow Effects */
+  .glow-effect {
+    position: relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #1E6BB8, #00ACC1, #1E6BB8);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    filter: blur(20px);
+    transition: opacity 0.5s ease;
+  }
+
+  .glow-effect:hover::before {
+    opacity: 0.5;
+  }
+
+  /* Animated Background Gradient */
+  .animated-gradient {
+    background: linear-gradient(-45deg, #011830, #032550, #053470, #074495);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Image Overlay */
+  .image-overlay {
+    @apply relative overflow-hidden rounded-2xl;
+  }
+
+  .image-overlay::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+  }
+
+  .image-overlay img {
+    @apply transition-transform duration-700;
+  }
+
+  .image-overlay:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Check List */
+  .check-list li {
+    @apply flex items-start gap-3 text-slate-300;
+  }
+
+  .check-icon {
+    @apply flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-0.5;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.2) 100%);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .check-icon svg {
+    @apply w-3.5 h-3.5 text-green-400;
+  }
+
+  /* Form Styles */
+  .form-input {
+    @apply w-full px-5 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-navy-500 focus:ring-2 focus:ring-navy-500/20 transition-all duration-300;
+  }
+
+  .form-input:focus {
+    @apply bg-white/10;
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    @apply glass-card p-8;
+  }
+
+  .quote-icon {
+    @apply text-navy-500/50 mb-4;
+  }
+
+  /* Navigation Link */
+  .nav-link {
+    @apply relative text-slate-300 hover:text-white font-medium transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300;
+    background: linear-gradient(90deg, #1E6BB8, #00ACC1);
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Utility Classes */
 @layer utilities {
-    .rtl {
-        direction: rtl;
-    }
+  .rtl {
+    direction: rtl;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-gradient {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
 }
 
-/* See Alpine.js: https://github.com/alpinejs/alpine#x-cloak */
+/* Alpine.js */
 [x-cloak=""] {
-    display: none;
+  display: none;
 }
 
-html{
-    scroll-behavior: smooth;
+/* AOS Custom Animations */
+[data-aos="fade-up-custom"] {
+  transform: translateY(30px);
+  opacity: 0;
+  transition-property: transform, opacity;
+}
+
+[data-aos="fade-up-custom"].aos-animate {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+[data-aos="zoom-in-custom"] {
+  transform: scale(0.9);
+  opacity: 0;
+  transition-property: transform, opacity;
+}
+
+[data-aos="zoom-in-custom"].aos-animate {
+  transform: scale(1);
+  opacity: 1;
 }
