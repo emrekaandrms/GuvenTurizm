@@ -14,7 +14,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://emrekaandurmus.s3.eu-central-1.amazonaws.com/3.jpg"
+          src="/images/3.jpg"
           alt="Güven Turizm Araç Filosu"
           className="w-full h-full object-cover"
         />

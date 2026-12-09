@@ -31,7 +31,7 @@ export default function Header() {
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <img
-                    src="https://emrekaandurmus.s3.eu-central-1.amazonaws.com/IMG_6188.png"
+                    src="/guven_logo_transparan.png"
                     alt="Güven Turizm"
                     className="h-14 w-auto transition-transform duration-300 group-hover:scale-105"
                   />

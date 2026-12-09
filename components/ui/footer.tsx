@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="lg:col-span-2">
               <Link href="/" className="inline-block mb-6">
                 <img
-                  src="https://emrekaandurmus.s3.eu-central-1.amazonaws.com/IMG_6188.png"
+                  src="/guven_logo_transparan.png"
                   alt="Güven Turizm"
                   className="h-14 w-auto"
                 />
